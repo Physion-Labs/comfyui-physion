@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+physion_api_key.txt
+.venv/
