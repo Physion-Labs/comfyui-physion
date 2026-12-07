@@ -2,7 +2,7 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
-const NODE_TYPE = "PhysionGalileoPM";
+const NODE_TYPE = "PhysionGalileo2PM";
 const STATUS_EVENT = "physion.galileo2pm.status";
 
 const STYLE = `

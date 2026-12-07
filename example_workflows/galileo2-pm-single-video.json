@@ -90,7 +90,7 @@
   },
   {
    "id": 3,
-   "type": "PhysionGalileoPM",
+   "type": "PhysionGalileo2PM",
    "pos": [
     440,
     120
@@ -128,7 +128,7 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "PhysionGalileoPM",
+    "Node name for S&R": "PhysionGalileo2PM",
     "cnr_id": "comfyui-physion"
    },
    "widgets_values": []

@@ -1,14 +1,14 @@
 [project]
 name = "comfyui-physion"
 description = "Galileo2-PM for ComfyUI: check whether a generated video follows its prompt."
-version = "0.1.0"
+version = "0.1.1"
 license = { file = "LICENSE" }
 dependencies = ["aiohttp>=3.9"]
 
 [project.urls]
-Repository = "https://github.com/physion-labs/comfyui-physion"
+Repository = "https://github.com/Physion-Labs/comfyui-physion"
 
 [tool.comfy]
 PublisherId = "physionlabs"
 DisplayName = "Physion Galileo2-PM"
-Icon = ""
+Icon = "https://physionlabs.ai/icon-512.png"

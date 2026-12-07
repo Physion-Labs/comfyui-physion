@@ -15,7 +15,7 @@ Manually:
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/physion-labs/comfyui-physion
+git clone https://github.com/Physion-Labs/comfyui-physion
 pip install -r comfyui-physion/requirements.txt
 ```
 

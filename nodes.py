@@ -22,14 +22,14 @@ def _video_bytes(video: Input.Video) -> bytes:
     return buf.getvalue()
 
 
-class GalileoPromptAlignment(io.ComfyNode):
+class Galileo2PM(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="PhysionGalileoPM",
+            node_id="PhysionGalileo2PM",
             display_name="Galileo2-PM",
             category="Physion",
-            search_aliases=["prompt misalignment", "video judge", "galileo", "physion"],
+            search_aliases=["galileo2-pm", "prompt misalignment", "video judge", "galileo", "physion"],
             # It shows its own result, so a workflow may end here.
             is_output_node=True,
             description=(
@@ -92,7 +92,7 @@ class GalileoPromptAlignment(io.ComfyNode):
 class PhysionExtension(ComfyExtension):
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [GalileoPromptAlignment]
+        return [Galileo2PM]
 
 
 async def comfy_entrypoint() -> PhysionExtension:
