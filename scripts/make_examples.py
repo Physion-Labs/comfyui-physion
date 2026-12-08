@@ -15,10 +15,11 @@ def node(id, type, pos, size, inputs, outputs, widgets, order):
 def galileo(id, pos, video_link, prompt_link):
     n = node(id, "PhysionGalileo2PM", pos, [420, 260],
              [{"name": "video", "type": "VIDEO", "link": video_link},
-              {"name": "video_prompt", "label": "prompt", "type": "STRING", "link": prompt_link}],
+              {"name": "video_prompt", "label": "prompt", "type": "STRING", "link": prompt_link},
+              {"name": "video_url", "type": "STRING", "widget": {"name": "video_url"}, "link": None}],
              [{"name": "has_prompt_misalignment", "type": "BOOLEAN", "links": []},
               {"name": "glitches", "type": "STRING", "links": []}],
-             [], 2)
+             [""], 2)
     n["properties"]["cnr_id"] = "comfyui-physion"
     return n
 

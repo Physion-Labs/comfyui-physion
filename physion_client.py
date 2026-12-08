@@ -168,8 +168,8 @@ class PhysionClient:
         await self._json(session, "POST", f"/v1/videos/{video_id}/complete")
         return video_id
 
-    async def submit(self, session: aiohttp.ClientSession, video_id: str, prompt: str) -> dict:
-        body = {"model": MODEL, "prompt": prompt, "video": {"upload_id": video_id}}
+    async def submit(self, session: aiohttp.ClientSession, video: dict, prompt: str) -> dict:
+        body = {"model": MODEL, "prompt": prompt, "video": video}
         # One key for every attempt, so a retry after a lost response is not a second charge.
         headers = {**self.headers, "Idempotency-Key": str(uuid.uuid4())}
         for attempt in range(MAX_SUBMIT_ATTEMPTS):
@@ -206,15 +206,21 @@ class PhysionClient:
                 continue  # a dropped poll is not a failed run
         return evaluation
 
-    async def evaluate(self, data: bytes, prompt: str, timeout_sec: float = 600) -> Verdict:
+    async def evaluate(
+        self, prompt: str, *, data: Optional[bytes] = None, url: Optional[str] = None, timeout_sec: float = 600
+    ) -> Verdict:
+        """Evaluates a clip given as bytes (uploaded first) or as a public URL (fetched by the API)."""
         if not prompt.strip():
             raise PhysionError("Galileo2-PM needs the prompt the video was generated from.")
         timeout = aiohttp.ClientTimeout(total=None, sock_connect=30, sock_read=120)
         async with aiohttp.ClientSession(timeout=timeout) as session:
-            await self._status("Uploading video")
-            video_id = await self.upload(session, data)
+            if url:
+                video = {"url": url}
+            else:
+                await self._status("Uploading video")
+                video = {"upload_id": await self.upload(session, data)}
             await self._status("Submitting")
-            evaluation = await self.submit(session, video_id, prompt)
+            evaluation = await self.submit(session, video, prompt)
             evaluation = await self.wait(session, evaluation, timeout_sec)
         if evaluation["status"] != "completed":
             err = evaluation.get("error") or {}

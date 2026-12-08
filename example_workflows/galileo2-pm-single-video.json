@@ -113,6 +113,14 @@
      "label": "prompt",
      "type": "STRING",
      "link": 2
+    },
+    {
+     "name": "video_url",
+     "type": "STRING",
+     "widget": {
+      "name": "video_url"
+     },
+     "link": null
     }
    ],
    "outputs": [
@@ -131,7 +139,9 @@
     "Node name for S&R": "PhysionGalileo2PM",
     "cnr_id": "comfyui-physion"
    },
-   "widgets_values": []
+   "widgets_values": [
+    ""
+   ]
   }
  ],
  "links": [

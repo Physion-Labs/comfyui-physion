@@ -40,6 +40,7 @@ Running ComfyUI on a server, or with `--multi-user`? The node also reads the
 | | |
 |---|---|
 | `video` | The clip to check, up to 15 seconds. |
+| `video_url` | Optional, instead of `video`: a public http(s) link to the clip (MP4, MOV or WebM). Physion fetches it directly, so nothing is uploaded from your machine. Used when filled in. |
 | `prompt` | The prompt the clip was generated from (1-500 words). Connect a *Text (Multiline)* node: the same one that feeds your video model. |
 | **`has_prompt_misalignment`** (BOOLEAN) | `true` when the video does not follow the prompt. The API's `summary.has_prompt_misalignment`. |
 | **`glitches`** (STRING) | One line per issue: severity, the part of the prompt missed, and what the video shows. Empty when there are none. |
