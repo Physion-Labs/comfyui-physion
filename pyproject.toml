@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-physion"
 description = "Galileo2-PM for ComfyUI: check whether a generated video follows its prompt."
-version = "0.1.4"
+version = "0.1.5"
 license = { file = "LICENSE" }
 dependencies = ["aiohttp>=3.9"]
 

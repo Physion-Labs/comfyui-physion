@@ -11,7 +11,7 @@ import folder_paths
 from comfy_api.latest import ComfyExtension, Input, Types, io
 from server import PromptServer
 
-from .physion_client import MAX_DURATION_SEC, PhysionClient, PhysionError, resolve_api_key, resolve_base_url
+from .physion_client import MAX_DURATION_SEC, PhysionClient, PhysionError, resolve_api_key
 
 # How long the node waits for a result. The run itself carries on (and is billed) past it.
 TIMEOUT_SEC = 600
@@ -92,7 +92,7 @@ class Galileo2PM(io.ComfyNode):
             logging.info(f"[Physion] node {node_id}: {text}")
             PromptServer.instance.send_sync(STATUS_EVENT, {"node": node_id, "text": text})
 
-        client = PhysionClient(resolve_api_key(_key_from_settings()), resolve_base_url(), on_status=status)
+        client = PhysionClient(resolve_api_key(_key_from_settings()), on_status=status)
         if isinstance(video, str):
             url = video.strip()
             if not url.startswith(("http://", "https://")):

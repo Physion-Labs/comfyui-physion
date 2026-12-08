@@ -49,10 +49,6 @@ def resolve_api_key(from_settings: str = "") -> str:
     return key
 
 
-def resolve_base_url() -> str:
-    return os.environ.get("PHYSION_API_BASE", DEFAULT_BASE_URL).rstrip("/")
-
-
 @dataclass
 class Verdict:
     has_prompt_misalignment: bool
