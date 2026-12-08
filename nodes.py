@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import io as _io
+import json
 import logging
+import os
 
 from typing_extensions import override
 
+import folder_paths
 from comfy_api.latest import ComfyExtension, Input, Types, io
 from server import PromptServer
 
@@ -13,6 +16,20 @@ from .physion_client import MAX_DURATION_SEC, PhysionClient, PhysionError, resol
 # How long the node waits for a result. The run itself carries on (and is billed) past it.
 TIMEOUT_SEC = 600
 STATUS_EVENT = "physion.galileo2pm.status"
+# Registered by web/galileo2_pm.js; ComfyUI keeps it in the user's settings file, not in workflows.
+SETTING_API_KEY = "Physion.APIKey"
+
+
+def _key_from_settings() -> str:
+    # A prompt does not say which user queued it, so read the default user's settings.
+    # With --multi-user, use PHYSION_API_KEY or the key file instead.
+    user_dir = folder_paths.get_public_user_directory("default")
+    path = os.path.join(user_dir, "comfy.settings.json") if user_dir else None
+    try:
+        with open(path, encoding="utf-8") as f:
+            return str(json.load(f).get(SETTING_API_KEY) or "")
+    except (TypeError, OSError, ValueError):
+        return ""
 
 
 def _video_bytes(video: Input.Video) -> bytes:
@@ -34,7 +51,7 @@ class Galileo2PM(io.ComfyNode):
             is_output_node=True,
             description=(
                 "Checks whether a generated video follows its prompt, using Physion's Galileo2-PM "
-                "model. Paid per second of video; needs a Physion API key (PHYSION_API_KEY)."
+                "model. Paid per second of video; needs a Physion API key (Settings > Physion)."
             ),
             inputs=[
                 io.Video.Input("video", tooltip="Up to 15 seconds."),
@@ -71,7 +88,7 @@ class Galileo2PM(io.ComfyNode):
         duration = video.get_duration()
         if duration > MAX_DURATION_SEC:
             raise PhysionError(f"Video is {duration:.1f}s long; Galileo2-PM takes at most {MAX_DURATION_SEC}s.")
-        client = PhysionClient(resolve_api_key(), resolve_base_url(), on_status=status)
+        client = PhysionClient(resolve_api_key(_key_from_settings()), resolve_base_url(), on_status=status)
         verdict = await client.evaluate(_video_bytes(video), video_prompt, timeout_sec=TIMEOUT_SEC)
         return io.NodeOutput(
             verdict.has_prompt_misalignment,

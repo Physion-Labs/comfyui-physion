@@ -22,13 +22,16 @@ pip install -r comfyui-physion/requirements.txt
 ## API key
 
 The node calls the Physion API, which is paid per second of video. Create a key
-at [physionlabs.ai](https://physionlabs.ai) (Console > API keys), then either:
+at [physionlabs.ai](https://physionlabs.ai) (Console > API keys), then in
+ComfyUI open **Settings > Physion** and paste it into **Physion API key**.
 
-- set the `PHYSION_API_KEY` environment variable before starting ComfyUI, or
-- save the key in `custom_nodes/comfyui-physion/physion_api_key.txt`.
+The key is kept in ComfyUI's settings on your machine. It is not saved into
+workflows or into the images and videos you generate, so sharing them does
+not share your key.
 
-The key is deliberately not a node widget: widget values are saved into every
-workflow and image you share.
+Running ComfyUI on a server, or with `--multi-user`? The node also reads the
+`PHYSION_API_KEY` environment variable, then
+`custom_nodes/comfyui-physion/physion_api_key.txt`, when the setting is empty.
 
 ## The node
 

@@ -83,6 +83,18 @@ function findNode(id) {
 app.registerExtension({
   name: "Physion.Galileo2PM",
 
+  // Stored in ComfyUI's per-user settings file, so it never travels with a workflow.
+  settings: [
+    {
+      id: "Physion.APIKey",
+      category: ["Physion", "Galileo2-PM", "API key"],
+      name: "Physion API key",
+      type: "text",
+      defaultValue: "",
+      tooltip: "Create a key at physionlabs.ai (Console > API keys). Used by the Galileo2-PM node.",
+    },
+  ],
+
   setup() {
     const style = document.createElement("style");
     style.textContent = STYLE;

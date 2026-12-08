@@ -36,14 +36,15 @@ class PhysionError(RuntimeError):
     pass
 
 
-def resolve_api_key() -> str:
-    key = os.environ.get("PHYSION_API_KEY", "").strip()
+def resolve_api_key(from_settings: str = "") -> str:
+    """The key from ComfyUI's settings, else PHYSION_API_KEY, else the key file."""
+    key = from_settings.strip() or os.environ.get("PHYSION_API_KEY", "").strip()
     if not key and KEY_FILE.is_file():
         key = KEY_FILE.read_text(encoding="utf-8").strip()
     if not key:
         raise PhysionError(
-            "No Physion API key. Set the PHYSION_API_KEY environment variable, or put the key "
-            f"in {KEY_FILE}. Create a key at https://physionlabs.ai (Console > API keys)."
+            "No Physion API key. In ComfyUI open Settings > Physion and paste your key "
+            "(or set PHYSION_API_KEY). Create a key at https://physionlabs.ai (Console > API keys)."
         )
     return key
 
@@ -84,7 +85,7 @@ def summarize(evaluation: dict[str, Any]) -> Verdict:
 
 
 FRIENDLY = {
-    401: "The Physion API key was refused. Check the key in PHYSION_API_KEY or physion_api_key.txt.",
+    401: "The Physion API key was refused. Check the key in Settings > Physion (or PHYSION_API_KEY / physion_api_key.txt).",
     402: "Your Physion balance is too low for this video. Top up at https://playground.physionlabs.ai.",
 }
 
