@@ -39,8 +39,7 @@ Running ComfyUI on a server, or with `--multi-user`? The node also reads the
 
 | | |
 |---|---|
-| `video` | The clip to check, up to 15 seconds. |
-| `video_url` | Optional, instead of `video`: a public http(s) link to the clip (MP4, MOV or WebM). Physion fetches it directly, so nothing is uploaded from your machine. Used when filled in. |
+| `video` | The clip to check, up to 15 seconds. Connect Load Video or your video model, or a *Text* node holding a public http(s) link to the clip (MP4, MOV or WebM). A link is fetched by Physion directly, so nothing is uploaded from your machine. |
 | `prompt` | The prompt the clip was generated from (1-500 words). Connect a *Text (Multiline)* node: the same one that feeds your video model. |
 | **`has_prompt_misalignment`** (BOOLEAN) | `true` when the video does not follow the prompt. The API's `summary.has_prompt_misalignment`. |
 | **`glitches`** (STRING) | One line per issue: severity, the part of the prompt missed, and what the video shows. Empty when there are none. |
@@ -51,17 +50,22 @@ and each issue.
 Connect `has_prompt_misalignment` to a switch node to keep only clips that
 follow the prompt, or to regenerate when one does not.
 
-## Example
+## Examples
 
-Open **Templates**, search for *galileo*, and pick
-**galileo2-pm-single-video**: Load Video, a text node for the prompt, and
-Galileo2-PM, already connected. In your own workflow, connect one
+Open **Templates** and search for *galileo*:
+
+- **galileo2-pm-video-url** runs as it is: a link to the example clip from
+  physionlabs.ai and its prompt. Press Run.
+- **galileo2-pm-video-file**: upload your own clip in Load Video and write its
+  prompt.
+
+In your own workflow, connect your video model's output to `video`, and one
 *Text (Multiline)* node to both your video model's prompt and Galileo2-PM's
 `prompt`, so the prompt is written once.
 
 ## Notes
 
-- Each run uploads the clip to Physion for evaluation.
+- Each run sends the clip, or its link, to Physion for evaluation.
 - ComfyUI caches node results: re-running a workflow with the same video and
   prompt does not call the API again.
 - The node waits up to 10 minutes for a result. A run still unfinished by

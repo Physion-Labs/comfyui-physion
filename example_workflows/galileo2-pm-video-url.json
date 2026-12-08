@@ -7,11 +7,11 @@
    "type": "Note",
    "pos": [
     0,
-    -230
+    -200
    ],
    "size": [
-    1000,
-    190
+    900,
+    170
    ],
    "flags": {},
    "order": 0,
@@ -22,39 +22,38 @@
     "Node name for S&R": "Note"
    },
    "widgets_values": [
-    "Galileo2-PM: does this video follow its prompt?\n\n1. Pick a video (up to 15 s) in Load Video.\n2. Write the prompt it was generated from in the text node. In your own workflow, connect the same text node to your video model's prompt as well, so you only write it once.\n3. Run. The result appears on the Galileo2-PM node.\n\nhas_prompt_misalignment (true/false) can drive a switch: keep the clip, or regenerate.\nEach run is paid. Needs a Physion API key: see the README."
+    "Galileo2-PM with a video link: nothing is uploaded from your machine, Physion fetches the clip.\n\n1. Put a public http(s) link to the video (MP4, MOV or WebM, up to 15 s) in the Text node. This one is the example from physionlabs.ai.\n2. Write the prompt it was generated from in the multiline text node.\n3. Run.\n\nThe result appears on the Galileo2-PM node. has_prompt_misalignment (true when the video does not follow the prompt) can drive a switch: keep the clip, or regenerate.\nEach run is paid. Paste your Physion API key in Settings > Physion first."
    ]
   },
   {
    "id": 1,
-   "type": "LoadVideo",
+   "type": "PrimitiveString",
    "pos": [
     0,
     0
    ],
    "size": [
-    320,
-    420
+    400,
+    100
    ],
    "flags": {},
-   "order": 0,
+   "order": 1,
    "mode": 0,
    "inputs": [],
    "outputs": [
     {
-     "name": "VIDEO",
-     "type": "VIDEO",
+     "name": "STRING",
+     "type": "STRING",
      "links": [
       1
      ]
     }
    ],
    "properties": {
-    "Node name for S&R": "LoadVideo"
+    "Node name for S&R": "PrimitiveString"
    },
    "widgets_values": [
-    "pm-clip-a.mp4",
-    "image"
+    "https://physionlabs.ai/media/galileo/pm-astronaut.mp4"
    ]
   },
   {
@@ -62,14 +61,14 @@
    "type": "PrimitiveStringMultiline",
    "pos": [
     0,
-    460
+    140
    ],
    "size": [
-    360,
-    160
+    400,
+    200
    ],
    "flags": {},
-   "order": 1,
+   "order": 2,
    "mode": 0,
    "inputs": [],
    "outputs": [
@@ -85,27 +84,27 @@
     "Node name for S&R": "PrimitiveStringMultiline"
    },
    "widgets_values": [
-    "Two dogs chase a red ball along a beach, then one drops it at a surfer’s feet."
+    "An astronaut discovers something moving inside an abandoned spaceship. After following it through several rooms, they find a corgi eating banana. The astronaut transformed into a pug and starts to fight for the banana with the corgi"
    ]
   },
   {
    "id": 3,
    "type": "PhysionGalileo2PM",
    "pos": [
-    440,
-    120
+    460,
+    0
    ],
    "size": [
-    420,
-    260
+    440,
+    300
    ],
    "flags": {},
-   "order": 2,
+   "order": 3,
    "mode": 0,
    "inputs": [
     {
      "name": "video",
-     "type": "VIDEO",
+     "type": "VIDEO,STRING",
      "link": 1
     },
     {
@@ -113,14 +112,6 @@
      "label": "prompt",
      "type": "STRING",
      "link": 2
-    },
-    {
-     "name": "video_url",
-     "type": "STRING",
-     "widget": {
-      "name": "video_url"
-     },
-     "link": null
     }
    ],
    "outputs": [
@@ -139,9 +130,7 @@
     "Node name for S&R": "PhysionGalileo2PM",
     "cnr_id": "comfyui-physion"
    },
-   "widgets_values": [
-    ""
-   ]
+   "widgets_values": []
   }
  ],
  "links": [
@@ -151,7 +140,7 @@
    0,
    3,
    0,
-   "VIDEO"
+   "STRING"
   ],
   [
    2,

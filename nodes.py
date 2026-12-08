@@ -54,7 +54,14 @@ class Galileo2PM(io.ComfyNode):
                 "model. Paid per second of video; needs a Physion API key (Settings > Physion)."
             ),
             inputs=[
-                io.Video.Input("video", optional=True, tooltip="Up to 15 seconds. Or leave it empty and give video_url."),
+                io.MultiType.Input(
+                    "video",
+                    types=[io.Video, io.String],
+                    tooltip=(
+                        "The clip to check, up to 15 seconds: connect Load Video or your video model. "
+                        "Or connect a text node holding a public http(s) link to the clip; Physion then fetches it."
+                    ),
+                ),
                 io.String.Input(
                     # A socket only, so its name shows; a linked text widget shows no name.
                     # The id cannot be "prompt": ComfyUI gives output nodes a hidden input of that name.
@@ -62,15 +69,6 @@ class Galileo2PM(io.ComfyNode):
                     display_name="prompt",
                     force_input=True,
                     tooltip="The prompt the video was generated from (1-500 words). Connect the text node that feeds your video model.",
-                ),
-                io.String.Input(
-                    "video_url",
-                    optional=True,
-                    default="",
-                    tooltip=(
-                        "Instead of video: a public http(s) link to the clip (MP4, MOV or WebM, up to 15 s). "
-                        "Physion fetches it directly. Used when filled in."
-                    ),
                 ),
             ],
             outputs=[
@@ -87,27 +85,25 @@ class Galileo2PM(io.ComfyNode):
         )
 
     @classmethod
-    async def execute(cls, video_prompt: str, video: Input.Video | None = None, video_url: str = "") -> io.NodeOutput:
+    async def execute(cls, video: Input.Video | str, video_prompt: str) -> io.NodeOutput:
         node_id = cls.hidden.unique_id
 
         async def status(text: str) -> None:
             logging.info(f"[Physion] node {node_id}: {text}")
             PromptServer.instance.send_sync(STATUS_EVENT, {"node": node_id, "text": text})
 
-        video_url = (video_url or "").strip()
         client = PhysionClient(resolve_api_key(_key_from_settings()), resolve_base_url(), on_status=status)
-        if video_url:
-            if not video_url.startswith(("http://", "https://")):
-                raise PhysionError("video_url must be a public http(s) link.")
+        if isinstance(video, str):
+            url = video.strip()
+            if not url.startswith(("http://", "https://")):
+                raise PhysionError("A text connected to video must be a public http(s) link to the clip.")
             # The API checks length and size when it fetches the clip.
-            verdict = await client.evaluate(video_prompt, url=video_url, timeout_sec=TIMEOUT_SEC)
-        elif video is not None:
+            verdict = await client.evaluate(video_prompt, url=url, timeout_sec=TIMEOUT_SEC)
+        else:
             duration = video.get_duration()
             if duration > MAX_DURATION_SEC:
                 raise PhysionError(f"Video is {duration:.1f}s long; Galileo2-PM takes at most {MAX_DURATION_SEC}s.")
             verdict = await client.evaluate(video_prompt, data=_video_bytes(video), timeout_sec=TIMEOUT_SEC)
-        else:
-            raise PhysionError("Connect a video, or fill in video_url.")
         return io.NodeOutput(
             verdict.has_prompt_misalignment,
             verdict.glitches,
